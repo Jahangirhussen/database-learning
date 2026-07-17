@@ -1,0 +1,41 @@
+.error-page {
+  text-align: center;
+  padding: 80px 20px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.error-code {
+  font-size: 6rem;
+  font-weight: 800;
+  color: var(--accent);
+  line-height: 1;
+  margin-bottom: 10px;
+}
+
+.error-page h1 { font-size: 1.6rem; margin-bottom: 10px; }
+.error-page p { color: var(--muted); margin-bottom: 30px; }
+
+.error-actions {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+
+.error-links {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.error-links a {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.error-links a:hover { color: var(--accent); }

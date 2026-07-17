@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>About PostgreSQL - DBLearn</title>
+<link rel="stylesheet" href="../shared/css/style.css">
+<link rel="stylesheet" href="../shared/css/header.css">
+<link rel="stylesheet" href="../shared/css/footer.css">
+<link rel="stylesheet" href="../shared/css/db-header.css">
+<link rel="stylesheet" href="../shared/css/about.css">
+<link rel="stylesheet" href="css/db-about.css">
+</head>
+<body data-depth="1" class="theme-postgresql">
+<div id="header"></div>
+<header class="db-header theme-postgresql">
+  <div class="db-header-inner">
+    <div class="db-header-title"><span class="db-header-icon">🐘</span> PostgreSQL</div>
+    <nav class="db-nav">
+      <a href="postgresql-home.html">PostgreSQL Home</a>
+      <a href="postgresql-learn.html">Learn PostgreSQL</a>
+      <a href="postgresql-about.html">About PostgreSQL</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container about-page">
+  <section class="about-hero">
+    <div class="hero-badge">🐘 About PostgreSQL</div>
+    <h1>About PostgreSQL</h1>
+    <p>A powerful, open-source object-relational database known for standards compliance and extensibility.</p>
+  </section>
+
+  <section class="about-block">
+    <h2>What is PostgreSQL</h2>
+    <p>PostgreSQL is an advanced open-source object-relational database system that extends SQL with features like JSONB, full-text search, and custom data types, while maintaining strict standards compliance.</p>
+  </section>
+
+  <section class="about-block">
+    <h2>History of PostgreSQL</h2>
+    <div class="timeline">
+      <div class="timeline-item"><span class="timeline-year">1986</span><p>Originated as POSTGRES at UC Berkeley, led by Michael Stonebraker.</p></div>
+      <div class="timeline-item"><span class="timeline-year">1996</span><p>Renamed to PostgreSQL to reflect SQL support.</p></div>
+      <div class="timeline-item"><span class="timeline-year">Present</span><p>Maintained by a global community as one of the most advanced open-source databases.</p></div>
+    </div>
+  </section>
+
+  <section class="about-block">
+    <h2>Features</h2>
+    <div class="mini-grid">
+      <div class="mini-card"><span class="mini-icon">🧬</span><h4>JSONB Support</h4><p>Store and index binary JSON efficiently.</p></div>
+      <div class="mini-card"><span class="mini-icon">🔒</span><h4>Full ACID</h4><p>Strict transactional integrity by default.</p></div>
+      <div class="mini-card"><span class="mini-icon">🪟</span><h4>Window Functions</h4><p>Advanced analytical queries.</p></div>
+      <div class="mini-card"><span class="mini-icon">🧩</span><h4>Extensibility</h4><p>Custom types, functions, and extensions like PostGIS.</p></div>
+      <div class="mini-card"><span class="mini-icon">🔁</span><h4>Concurrency</h4><p>MVCC for high-concurrency workloads.</p></div>
+      <div class="mini-card"><span class="mini-icon">🌍</span><h4>Cross-Platform</h4><p>Runs on Linux, Windows, macOS.</p></div>
+    </div>
+  </section>
+
+  <section class="about-block">
+    <h2>Why Learn PostgreSQL</h2>
+    <p>PostgreSQL is favored for data-integrity-critical applications, complex analytics, and geospatial data. It's increasingly the default choice for modern backend stacks and is highly valued in data engineering roles.</p>
+  </section>
+
+  <section class="about-block">
+    <h2>PostgreSQL Architecture</h2>
+    <div class="arch-flow">
+      <div class="arch-step">Client</div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-step">Query Planner &amp; Optimizer</div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-step">Executor (MVCC)</div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-step">Disk Storage</div>
+    </div>
+  </section>
+
+  <section class="about-block">
+    <h2>PostgreSQL vs SQL</h2>
+    <p>SQL is the query language standard. PostgreSQL implements SQL closely to the ANSI standard while adding powerful extensions like JSONB, arrays, and custom functions not found in plain SQL.</p>
+  </section>
+
+  <section class="about-block">
+    <h2>PostgreSQL vs MySQL</h2>
+    <table class="compare-table">
+      <tr><th></th><th>PostgreSQL</th><th>MySQL</th></tr>
+      <tr><td>Complex queries</td><td>Optimized, feature-rich</td><td>Simpler, faster for basic reads</td></tr>
+      <tr><td>JSON support</td><td>Advanced JSONB with indexing</td><td>Basic JSON type</td></tr>
+      <tr><td>Setup</td><td>More configuration options</td><td>Simple, lightweight</td></tr>
+      <tr><td>ACID compliance</td><td>Full by default</td><td>Full with InnoDB</td></tr>
+    </table>
+  </section>
+
+  <section class="about-block">
+    <h2>Career Uses</h2>
+    <p>PostgreSQL skills are in high demand for backend, data engineering, and analytics roles. It's used by companies like Instagram, Spotify, and Apple for critical data infrastructure.</p>
+  </section>
+
+  <section class="roadmap">
+    <h2>Learning Roadmap</h2>
+    <div class="roadmap-steps">
+      <div class="roadmap-step"><span class="step-num">1</span><h4>Beginner</h4><p>SELECT, INSERT, UPDATE, DELETE, basic WHERE filtering.</p></div>
+      <div class="roadmap-step"><span class="step-num">2</span><h4>Intermediate</h4><p>JOINs, RETURNING, ON CONFLICT, subqueries.</p></div>
+      <div class="roadmap-step"><span class="step-num">3</span><h4>Advanced</h4><p>JSONB, window functions, indexing, performance tuning.</p></div>
+    </div>
+  </section>
+</main>
+
+<div id="footer"></div>
+
+<script src="../shared/js/theme.js"></script>
+<script src="../shared/js/nav.js"></script>
+<script src="../shared/js/loader.js"></script>
+</body>
+</html>

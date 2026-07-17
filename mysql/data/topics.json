@@ -1,0 +1,971 @@
+[
+  {
+    "id": "select",
+    "category": "DQL",
+    "title": "SELECT",
+    "description": "Retrieve data from tables",
+    "difficulty": "Beginner",
+    "structure": [
+      "Overview",
+      "Syntax",
+      "Basic Example",
+      "Example Output",
+      "Code Explanation",
+      "Visual Flow",
+      "More Examples",
+      "Real-world Example",
+      "Common Mistakes",
+      "Best Practices",
+      "Practice",
+      "Solution",
+      "Related Topics"
+    ],
+    "syntax": "SELECT column_name\nFROM table_name;",
+    "basicExample": "SELECT name, age\nFROM students;",
+    "basicOutput": {
+      "columns": [
+        "Name",
+        "Age"
+      ],
+      "rows": [
+        [
+          "Rahim",
+          "20"
+        ],
+        [
+          "Karim",
+          "22"
+        ],
+        [
+          "Jannat",
+          "19"
+        ]
+      ]
+    },
+    "codeExplanation": [
+      "SELECT → Selects the required column(s).",
+      "name, age → Columns to retrieve.",
+      "FROM → Specifies the table.",
+      "students → Table name."
+    ],
+    "visualFlow": "Students Table\n│\n▼\nSELECT name, age\n│\n▼\nRead Required Columns\n│\n▼\nReturn Result",
+    "moreExamples": [
+      {
+        "title": "Select All Columns",
+        "code": "SELECT *\nFROM students;",
+        "output": {
+          "columns": [
+            "ID",
+            "Name",
+            "Age",
+            "Department"
+          ],
+          "rows": [
+            [
+              "1",
+              "Rahim",
+              "20",
+              "CSE"
+            ],
+            [
+              "2",
+              "Karim",
+              "22",
+              "EEE"
+            ],
+            [
+              "3",
+              "Jannat",
+              "19",
+              "BBA"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "Select Single Column",
+        "code": "SELECT name\nFROM students;",
+        "output": {
+          "columns": [
+            "Name"
+          ],
+          "rows": [
+            [
+              "Rahim"
+            ],
+            [
+              "Karim"
+            ],
+            [
+              "Jannat"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "Select with WHERE",
+        "code": "SELECT *\nFROM students\nWHERE age > 20;",
+        "output": {
+          "columns": [
+            "ID",
+            "Name",
+            "Age"
+          ],
+          "rows": [
+            [
+              "2",
+              "Karim",
+              "22"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "Select with ORDER BY",
+        "code": "SELECT *\nFROM students\nORDER BY age DESC;",
+        "output": {
+          "columns": [
+            "ID",
+            "Name",
+            "Age"
+          ],
+          "rows": [
+            [
+              "2",
+              "Karim",
+              "22"
+            ],
+            [
+              "1",
+              "Rahim",
+              "20"
+            ],
+            [
+              "3",
+              "Jannat",
+              "19"
+            ]
+          ]
+        }
+      }
+    ],
+    "realWorldExample": {
+      "description": "Display all customer names.",
+      "code": "SELECT customer_name\nFROM customers;",
+      "output": {
+        "columns": [
+          "Customer Name"
+        ],
+        "rows": [
+          [
+            "John Smith"
+          ],
+          [
+            "Alice Brown"
+          ],
+          [
+            "David Wilson"
+          ]
+        ]
+      }
+    },
+    "commonMistakes": [
+      {
+        "wrong": "SELECT\nFROM students;",
+        "right": "SELECT *\nFROM students;"
+      }
+    ],
+    "bestPractices": [
+      "Select only required columns.",
+      "Avoid SELECT * in production.",
+      "Use meaningful aliases.",
+      "Combine with WHERE when filtering."
+    ],
+    "practiceQuestion": "Display all students whose age is greater than 20.",
+    "solution": {
+      "code": "SELECT *\nFROM students\nWHERE age > 20;",
+      "output": {
+        "columns": [
+          "ID",
+          "Name",
+          "Age"
+        ],
+        "rows": [
+          [
+            "2",
+            "Karim",
+            "22"
+          ]
+        ]
+      }
+    },
+    "relatedTopics": [
+      "DISTINCT",
+      "WHERE",
+      "ORDER-BY",
+      "LIMIT",
+      "GROUP-BY",
+      "INNER-JOIN"
+    ]
+  },
+  {
+    "id": "insert",
+    "category": "DML",
+    "title": "INSERT",
+    "description": "Insert new records",
+    "difficulty": "Beginner",
+    "syntax": "INSERT INTO table_name (col1, col2)\nVALUES (val1, val2);",
+    "basicExample": "INSERT INTO students (name, age)\nVALUES ('Rahim', 20);",
+    "basicOutput": {
+      "columns": [
+        "ID",
+        "Name",
+        "Age"
+      ],
+      "rows": [
+        [
+          "1",
+          "Rahim",
+          "20"
+        ]
+      ]
+    },
+    "codeExplanation": [
+      "INSERT INTO → Target table.",
+      "(col1, col2) → Columns to fill.",
+      "VALUES → Data to insert."
+    ],
+    "moreExamples": [
+      {
+        "title": "Insert Multiple Rows",
+        "code": "INSERT INTO students (name, age)\nVALUES ('Karim', 22), ('Jannat', 19);",
+        "output": { "columns": ["ID","Name","Age"], "rows": [["2","Karim","22"],["3","Jannat","19"]] }
+      },
+      {
+        "title": "Insert All Columns (no column list)",
+        "code": "INSERT INTO students\nVALUES (4, 'Nabila', 21, 'CSE');",
+        "output": { "columns": ["ID","Name","Age","Department"], "rows": [["4","Nabila","21","CSE"]] }
+      },
+      {
+        "title": "Insert with Default Values",
+        "code": "INSERT INTO orders (customer_id)\nVALUES (1);",
+        "output": { "columns": ["ID","Customer_ID","Status"], "rows": [["1","1","pending"]] }
+      }
+    ],
+    "realWorldExample": {
+      "description": "Register a new customer in an e-commerce system.",
+      "code": "INSERT INTO customers (name, email)\nVALUES ('John Smith', 'john@example.com');",
+      "output": { "columns": ["ID","Name","Email"], "rows": [["1","John Smith","john@example.com"]] }
+    },
+    "commonMistakes": [
+      { "wrong": "INSERT INTO students\nVALUES ('Rahim', 20);", "right": "INSERT INTO students (name, age)\nVALUES ('Rahim', 20);" }
+    ],
+    "bestPractices": [
+      "Always list columns explicitly.",
+      "Match value order with column order."
+    ],
+    "practiceQuestion": "Insert a new student named Karim, age 22.",
+    "solution": {
+      "code": "INSERT INTO students (name, age)\nVALUES ('Karim', 22);",
+      "output": { "columns": ["ID","Name","Age"], "rows": [["2","Karim","22"]] }
+    },
+    "relatedTopics": [
+      "UPDATE",
+      "DELETE",
+      "SELECT"
+    ]
+  },
+  {
+    "id": "update",
+    "category": "DML",
+    "title": "UPDATE",
+    "description": "Update existing records",
+    "difficulty": "Intermediate",
+    "syntax": "UPDATE table_name\nSET column = value\nWHERE condition;",
+    "basicExample": "UPDATE students\nSET age = 21\nWHERE name = 'Rahim';",
+    "basicOutput": {
+      "columns": [
+        "ID",
+        "Name",
+        "Age"
+      ],
+      "rows": [
+        [
+          "1",
+          "Rahim",
+          "21"
+        ]
+      ]
+    },
+    "codeExplanation": [
+      "SET → New value.",
+      "WHERE → Which rows to update (required, else all rows change)."
+    ],
+    "moreExamples": [
+      {
+        "title": "Update Multiple Columns",
+        "code": "UPDATE students\nSET age = 21, department = 'EEE'\nWHERE name = 'Rahim';",
+        "output": { "columns": ["ID","Name","Age","Department"], "rows": [["1","Rahim","21","EEE"]] }
+      },
+      {
+        "title": "Update All Rows (no WHERE)",
+        "code": "UPDATE students\nSET status = 'active';",
+        "output": { "columns": ["ID","Name","Status"], "rows": [["1","Rahim","active"],["2","Karim","active"]] }
+      },
+      {
+        "title": "Update Using Expression",
+        "code": "UPDATE products\nSET price = price * 1.1;",
+        "output": { "columns": ["ID","Price"], "rows": [["1","110"],["2","220"]] }
+      }
+    ],
+    "realWorldExample": {
+      "description": "Mark an order as shipped after dispatch.",
+      "code": "UPDATE orders\nSET status = 'shipped'\nWHERE id = 101;",
+      "output": { "columns": ["ID","Status"], "rows": [["101","shipped"]] }
+    },
+    "commonMistakes": [
+      { "wrong": "UPDATE students SET age = 21;", "right": "UPDATE students SET age = 21 WHERE name = 'Rahim';" }
+    ],
+    "bestPractices": [
+      "Never skip WHERE unless updating all rows intentionally.",
+      "Test with SELECT first."
+    ],
+    "practiceQuestion": "Update Karim's age to 23.",
+    "solution": {
+      "code": "UPDATE students SET age = 23 WHERE name = 'Karim';",
+      "output": { "columns": ["ID","Name","Age"], "rows": [["2","Karim","23"]] }
+    },
+    "relatedTopics": [
+      "SELECT",
+      "DELETE",
+      "WHERE"
+    ]
+  },
+  {
+    "id": "delete",
+    "category": "DML",
+    "title": "DELETE",
+    "description": "Delete records from a table",
+    "difficulty": "Intermediate",
+    "syntax": "DELETE FROM table_name\nWHERE condition;",
+    "basicExample": "DELETE FROM students\nWHERE name = 'Jannat';",
+    "codeExplanation": [
+      "DELETE FROM → Target table.",
+      "WHERE → Which rows to remove (required, else all rows deleted)."
+    ],
+    "moreExamples": [
+      {
+        "title": "Delete Multiple Rows",
+        "code": "DELETE FROM students\nWHERE department = 'BBA';",
+        "output": { "columns": ["ID","Name","Department"], "rows": [] }
+      },
+      {
+        "title": "Delete All Rows (no WHERE)",
+        "code": "DELETE FROM logs;",
+        "output": { "columns": ["ID","Message"], "rows": [] }
+      },
+      {
+        "title": "Delete with Subquery",
+        "code": "DELETE FROM students\nWHERE id IN (SELECT student_id FROM dropouts);",
+        "output": { "columns": ["ID","Name"], "rows": [] }
+      }
+    ],
+    "realWorldExample": {
+      "description": "Remove a cancelled order from the system.",
+      "code": "DELETE FROM orders\nWHERE status = 'cancelled';",
+      "output": { "columns": ["ID","Status"], "rows": [] }
+    },
+    "commonMistakes": [
+      { "wrong": "DELETE FROM students;", "right": "DELETE FROM students WHERE id = 3;" }
+    ],
+    "bestPractices": [
+      "Always use WHERE.",
+      "Backup before bulk delete."
+    ],
+    "practiceQuestion": "Delete student with ID 3.",
+    "solution": {
+      "code": "DELETE FROM students WHERE id = 3;",
+      "output": { "columns": ["ID","Name"], "rows": [] }
+    },
+    "relatedTopics": [
+      "INSERT",
+      "UPDATE",
+      "TRUNCATE-TABLE"
+    ]
+  },
+  {
+    "id": "where",
+    "category": "DQL",
+    "title": "WHERE",
+    "description": "Filter rows by condition",
+    "difficulty": "Beginner",
+    "syntax": "SELECT * FROM table_name\nWHERE condition;",
+    "basicExample": "SELECT * FROM students\nWHERE age > 20;",
+    "basicOutput": {
+      "columns": [
+        "ID",
+        "Name",
+        "Age"
+      ],
+      "rows": [
+        [
+          "2",
+          "Karim",
+          "22"
+        ]
+      ]
+    },
+    "codeExplanation": [
+      "WHERE → Filters rows before returning result."
+    ],
+    "moreExamples": [
+      {
+        "title": "Multiple Conditions with AND",
+        "code": "SELECT * FROM students\nWHERE age > 18 AND department = 'CSE';",
+        "output": { "columns": ["ID","Name","Age","Department"], "rows": [["1","Rahim","20","CSE"]] }
+      },
+      {
+        "title": "Multiple Conditions with OR",
+        "code": "SELECT * FROM students\nWHERE department = 'CSE' OR department = 'EEE';",
+        "output": { "columns": ["ID","Name","Department"], "rows": [["1","Rahim","CSE"],["2","Karim","EEE"]] }
+      },
+      {
+        "title": "WHERE with NOT",
+        "code": "SELECT * FROM students\nWHERE NOT department = 'BBA';",
+        "output": { "columns": ["ID","Name","Department"], "rows": [["1","Rahim","CSE"],["2","Karim","EEE"]] }
+      }
+    ],
+    "realWorldExample": {
+      "description": "Find all orders above a certain amount.",
+      "code": "SELECT * FROM orders\nWHERE amount > 500;",
+      "output": { "columns": ["ID","Amount"], "rows": [["1","750"]] }
+    },
+    "commonMistakes": [
+      { "wrong": "SELECT * FROM students WHERE age = NULL;", "right": "SELECT * FROM students WHERE age IS NULL;" }
+    ],
+    "bestPractices": [
+      "Use indexes on filtered columns for performance."
+    ],
+    "practiceQuestion": "Get students in CSE department.",
+    "solution": {
+      "code": "SELECT * FROM students WHERE department='CSE';",
+      "output": { "columns": ["ID","Name","Department"], "rows": [["1","Rahim","CSE"]] }
+    },
+    "relatedTopics": [
+      "SELECT",
+      "BETWEEN",
+      "LIKE",
+      "IN"
+    ]
+  },
+  {
+    "id": "order-by",
+    "category": "DQL",
+    "title": "ORDER BY",
+    "description": "Sort query results",
+    "difficulty": "Beginner",
+    "syntax": "SELECT * FROM table_name\nORDER BY column ASC|DESC;",
+    "basicExample": "SELECT * FROM students\nORDER BY age DESC;",
+    "basicOutput": {
+      "columns": [
+        "ID",
+        "Name",
+        "Age"
+      ],
+      "rows": [
+        [
+          "2",
+          "Karim",
+          "22"
+        ],
+        [
+          "1",
+          "Rahim",
+          "20"
+        ],
+        [
+          "3",
+          "Jannat",
+          "19"
+        ]
+      ]
+    },
+    "codeExplanation": [
+      "ASC → Ascending (default).",
+      "DESC → Descending."
+    ],
+    "bestPractices": [
+      "Sort only on indexed columns for large tables."
+    ],
+    "practiceQuestion": "Sort students by name A-Z.",
+    "solution": {
+      "code": "SELECT * FROM students ORDER BY name ASC;"
+    },
+    "relatedTopics": [
+      "SELECT",
+      "LIMIT",
+      "GROUP-BY"
+    ]
+  },
+  {
+    "id": "group-by",
+    "category": "Aggregate Functions",
+    "title": "GROUP BY",
+    "description": "Group rows sharing a value",
+    "difficulty": "Intermediate",
+    "syntax": "SELECT column, AGG_FUNC(column)\nFROM table_name\nGROUP BY column;",
+    "basicExample": "SELECT department, COUNT(*)\nFROM students\nGROUP BY department;",
+    "basicOutput": {
+      "columns": [
+        "Department",
+        "Count"
+      ],
+      "rows": [
+        [
+          "CSE",
+          "1"
+        ],
+        [
+          "EEE",
+          "1"
+        ],
+        [
+          "BBA",
+          "1"
+        ]
+      ]
+    },
+    "codeExplanation": [
+      "GROUP BY → Groups rows by column value.",
+      "Used with aggregate functions like COUNT, SUM, AVG."
+    ],
+    "bestPractices": [
+      "Every non-aggregated column in SELECT must appear in GROUP BY."
+    ],
+    "practiceQuestion": "Count students per department.",
+    "solution": {
+      "code": "SELECT department, COUNT(*) FROM students GROUP BY department;"
+    },
+    "relatedTopics": [
+      "HAVING",
+      "COUNT",
+      "SUM"
+    ]
+  },
+  {
+    "id": "inner-join",
+    "category": "Joins",
+    "title": "INNER JOIN",
+    "description": "Combine matching rows from two tables",
+    "difficulty": "Intermediate",
+    "syntax": "SELECT columns\nFROM table1\nINNER JOIN table2 ON table1.col = table2.col;",
+    "basicExample": "SELECT s.name, c.course_name\nFROM students s\nINNER JOIN courses c ON s.course_id = c.id;",
+    "basicOutput": {
+      "columns": [
+        "Name",
+        "Course"
+      ],
+      "rows": [
+        [
+          "Rahim",
+          "CSE101"
+        ],
+        [
+          "Karim",
+          "EEE201"
+        ]
+      ]
+    },
+    "codeExplanation": [
+      "Returns only rows with matching values in both tables."
+    ],
+    "bestPractices": [
+      "Always specify the join condition with ON.",
+      "Index join columns."
+    ],
+    "practiceQuestion": "Join students and courses tables to show name + course.",
+    "solution": {
+      "code": "SELECT s.name, c.course_name FROM students s INNER JOIN courses c ON s.course_id=c.id;"
+    },
+    "relatedTopics": [
+      "LEFT-JOIN",
+      "RIGHT-JOIN",
+      "SELF-JOIN"
+    ]
+  },
+  {
+    "id": "primary-key",
+    "category": "Constraints",
+    "title": "PRIMARY KEY",
+    "description": "Uniquely identify each row",
+    "difficulty": "Beginner",
+    "syntax": "CREATE TABLE table_name (\n  id INT PRIMARY KEY,\n  ...\n);",
+    "basicExample": "CREATE TABLE students (\n  id INT PRIMARY KEY,\n  name VARCHAR(50)\n);",
+    "codeExplanation": [
+      "PRIMARY KEY → Must be unique and not null.",
+      "One primary key per table (can be composite)."
+    ],
+    "bestPractices": [
+      "Use auto-increment surrogate keys for simplicity."
+    ],
+    "practiceQuestion": "Add a primary key to a new orders table.",
+    "solution": {
+      "code": "CREATE TABLE orders (id INT PRIMARY KEY, amount DECIMAL);"
+    },
+    "relatedTopics": [
+      "FOREIGN-KEY",
+      "UNIQUE",
+      "AUTO_INCREMENT"
+    ]
+  },
+  {
+    "id": "create-table",
+    "category": "Table Operations",
+    "title": "CREATE TABLE",
+    "description": "Create a new table",
+    "difficulty": "Beginner",
+    "syntax": "CREATE TABLE table_name (\n  column1 datatype,\n  column2 datatype\n);",
+    "basicExample": "CREATE TABLE students (\n  id INT PRIMARY KEY,\n  name VARCHAR(50),\n  age INT\n);",
+    "codeExplanation": [
+      "Defines table structure: column names, data types, constraints."
+    ],
+    "bestPractices": [
+      "Always define a primary key.",
+      "Choose the smallest appropriate data type."
+    ],
+    "practiceQuestion": "Create a courses table with id and course_name.",
+    "solution": {
+      "code": "CREATE TABLE courses (id INT PRIMARY KEY, course_name VARCHAR(100));"
+    },
+    "relatedTopics": [
+      "ALTER-TABLE",
+      "DROP-TABLE",
+      "PRIMARY-KEY"
+    ]
+  },
+  {
+    "id": "distinct",
+    "category": "DQL",
+    "title": "DISTINCT",
+    "description": "Remove duplicate rows",
+    "difficulty": "Beginner",
+    "syntax": "SELECT DISTINCT column\nFROM table_name;",
+    "basicExample": "SELECT DISTINCT department\nFROM students;",
+    "basicOutput": {
+      "columns": [
+        "Department"
+      ],
+      "rows": [
+        [
+          "CSE"
+        ],
+        [
+          "EEE"
+        ],
+        [
+          "BBA"
+        ]
+      ]
+    },
+    "codeExplanation": [
+      "DISTINCT → Removes duplicate values from result set."
+    ],
+    "bestPractices": [
+      "Use only when duplicates are actually possible — has performance cost."
+    ],
+    "practiceQuestion": "Get distinct list of student ages.",
+    "solution": {
+      "code": "SELECT DISTINCT age FROM students;"
+    },
+    "relatedTopics": [
+      "SELECT",
+      "GROUP-BY"
+    ]
+  },
+  {
+    "id": "auto-increment",
+    "category": "MySQL Specific",
+    "title": "AUTO_INCREMENT",
+    "description": "Auto-generate unique IDs",
+    "difficulty": "Beginner",
+    "syntax": "CREATE TABLE table_name (\n  id INT AUTO_INCREMENT PRIMARY KEY\n);",
+    "basicExample": "CREATE TABLE students (\n  id INT AUTO_INCREMENT PRIMARY KEY,\n  name VARCHAR(50)\n);",
+    "codeExplanation": [
+      "AUTO_INCREMENT → MySQL auto-generates next integer ID on insert."
+    ],
+    "bestPractices": [
+      "Use with PRIMARY KEY.",
+      "Do not manually insert into auto-increment column unless needed."
+    ],
+    "practiceQuestion": "Create orders table with auto-increment id.",
+    "solution": {
+      "code": "CREATE TABLE orders (id INT AUTO_INCREMENT PRIMARY KEY, amount DECIMAL);"
+    },
+    "relatedTopics": [
+      "PRIMARY-KEY",
+      "CREATE-TABLE"
+    ]
+  },
+  {
+    "id": "limit",
+    "category": "MySQL Specific",
+    "title": "LIMIT",
+    "description": "Restrict number of returned rows",
+    "difficulty": "Beginner",
+    "syntax": "SELECT * FROM table_name\nLIMIT count OFFSET skip;",
+    "basicExample": "SELECT * FROM students\nLIMIT 2 OFFSET 1;",
+    "basicOutput": {
+      "columns": [
+        "ID",
+        "Name"
+      ],
+      "rows": [
+        [
+          "2",
+          "Karim"
+        ],
+        [
+          "3",
+          "Jannat"
+        ]
+      ]
+    },
+    "codeExplanation": [
+      "LIMIT → Max rows to return.",
+      "OFFSET → Rows to skip before starting."
+    ],
+    "bestPractices": [
+      "Use with ORDER BY for consistent pagination."
+    ],
+    "practiceQuestion": "Get first 5 students.",
+    "solution": {
+      "code": "SELECT * FROM students LIMIT 5;"
+    },
+    "relatedTopics": [
+      "SELECT",
+      "ORDER-BY"
+    ]
+  },
+  {
+    "id": "on-duplicate-key",
+    "category": "MySQL Specific",
+    "title": "ON DUPLICATE KEY UPDATE",
+    "description": "Insert or update if key exists",
+    "difficulty": "Intermediate",
+    "syntax": "INSERT INTO table_name (id, col)\nVALUES (1, 'val')\nON DUPLICATE KEY UPDATE col='val';",
+    "basicExample": "INSERT INTO students (id, name)\nVALUES (1, 'Rahim')\nON DUPLICATE KEY UPDATE name='Rahim';",
+    "codeExplanation": [
+      "If primary/unique key already exists, runs UPDATE instead of failing."
+    ],
+    "bestPractices": [
+      "Useful for upsert operations without separate SELECT check."
+    ],
+    "practiceQuestion": "Upsert a student row by id.",
+    "solution": {
+      "code": "INSERT INTO students (id, name) VALUES (2, 'Karim') ON DUPLICATE KEY UPDATE name='Karim';"
+    },
+    "relatedTopics": [
+      "INSERT",
+      "UPDATE"
+    ]
+  },
+  {
+    "id": "show-tables",
+    "category": "MySQL Specific",
+    "title": "SHOW TABLES",
+    "description": "List all tables in database",
+    "difficulty": "Beginner",
+    "syntax": "SHOW TABLES;",
+    "basicExample": "SHOW TABLES;",
+    "basicOutput": {
+      "columns": [
+        "Tables_in_school"
+      ],
+      "rows": [
+        [
+          "students"
+        ],
+        [
+          "courses"
+        ]
+      ]
+    },
+    "codeExplanation": [
+      "Lists all tables in the currently selected database."
+    ],
+    "bestPractices": [
+      "Use USE database_name; first to select the right database."
+    ],
+    "practiceQuestion": "List all tables in current database.",
+    "solution": {
+      "code": "SHOW TABLES;"
+    },
+    "relatedTopics": [
+      "CREATE-TABLE",
+      "DESCRIBE-TABLE"
+    ]
+  },
+  { "id": "select-distinct", "category": "DQL", "title": "SELECT DISTINCT", "description": "Select unique combinations of columns", "difficulty": "Beginner", "syntax": "SELECT DISTINCT col1, col2 FROM table_name;" },
+  { "id": "offset", "category": "DQL", "title": "OFFSET", "description": "Skip a number of rows before returning results", "difficulty": "Beginner", "syntax": "SELECT * FROM table_name LIMIT 10 OFFSET 5;" },
+  { "id": "fetch", "category": "DQL", "title": "FETCH", "description": "Fetch a limited number of rows (SQL standard)", "difficulty": "Beginner", "syntax": "SELECT * FROM table_name FETCH FIRST 5 ROWS ONLY;" },
+  { "id": "top", "category": "DQL", "title": "TOP", "description": "Limit rows returned (SQL Server style, not native in MySQL)", "difficulty": "Beginner", "syntax": "SELECT TOP 5 * FROM table_name;" },
+  { "id": "having", "category": "DQL", "title": "HAVING", "description": "Filter grouped results after GROUP BY", "difficulty": "Intermediate", "syntax": "SELECT column, COUNT(*)\nFROM table_name\nGROUP BY column\nHAVING COUNT(*) > 1;" },
+
+  { "id": "merge", "category": "DML", "title": "MERGE", "description": "Insert or update in a single statement (upsert)", "difficulty": "Advanced", "syntax": "INSERT INTO table_name (id, col)\nVALUES (1, 'val')\nON DUPLICATE KEY UPDATE col='val';" },
+  { "id": "replace", "category": "DML", "title": "REPLACE", "description": "Delete and re-insert a row if a key conflict occurs", "difficulty": "Intermediate", "syntax": "REPLACE INTO table_name (id, col)\nVALUES (1, 'val');" },
+
+  { "id": "create-database", "category": "DDL", "title": "CREATE DATABASE", "description": "Create a new database", "difficulty": "Beginner", "syntax": "CREATE DATABASE db_name;" },
+  { "id": "alter-database", "category": "DDL", "title": "ALTER DATABASE", "description": "Modify database properties", "difficulty": "Intermediate", "syntax": "ALTER DATABASE db_name CHARACTER SET utf8mb4;" },
+  { "id": "drop-database", "category": "DDL", "title": "DROP DATABASE", "description": "Permanently delete a database", "difficulty": "Beginner", "syntax": "DROP DATABASE db_name;" },
+  { "id": "alter-table", "category": "DDL", "title": "ALTER TABLE", "description": "Modify an existing table's structure", "difficulty": "Intermediate", "syntax": "ALTER TABLE table_name ADD COLUMN new_col VARCHAR(50);" },
+  { "id": "drop-table", "category": "DDL", "title": "DROP TABLE", "description": "Permanently delete a table", "difficulty": "Beginner", "syntax": "DROP TABLE table_name;" },
+  { "id": "truncate-table", "category": "DDL", "title": "TRUNCATE TABLE", "description": "Remove all rows from a table quickly", "difficulty": "Intermediate", "syntax": "TRUNCATE TABLE table_name;" },
+  { "id": "rename-table", "category": "DDL", "title": "RENAME TABLE", "description": "Rename an existing table", "difficulty": "Beginner", "syntax": "RENAME TABLE old_name TO new_name;" },
+  { "id": "create-view", "category": "DDL", "title": "CREATE VIEW", "description": "Create a virtual table based on a query", "difficulty": "Intermediate", "syntax": "CREATE VIEW view_name AS\nSELECT column1, column2 FROM table_name;" },
+  { "id": "alter-view", "category": "DDL", "title": "ALTER VIEW", "description": "Modify an existing view's definition", "difficulty": "Intermediate", "syntax": "ALTER VIEW view_name AS\nSELECT column1 FROM table_name;" },
+  { "id": "drop-view", "category": "DDL", "title": "DROP VIEW", "description": "Delete an existing view", "difficulty": "Beginner", "syntax": "DROP VIEW view_name;" },
+  { "id": "create-index", "category": "DDL", "title": "CREATE INDEX", "description": "Create an index to speed up queries", "difficulty": "Intermediate", "syntax": "CREATE INDEX idx_name ON table_name (column);" },
+  { "id": "drop-index", "category": "DDL", "title": "DROP INDEX", "description": "Remove an index from a table", "difficulty": "Beginner", "syntax": "DROP INDEX idx_name ON table_name;" },
+  { "id": "create-trigger", "category": "DDL", "title": "CREATE TRIGGER", "description": "Create an automatic action tied to a table event", "difficulty": "Advanced", "syntax": "CREATE TRIGGER trg_name\nBEFORE INSERT ON table_name\nFOR EACH ROW\nBEGIN\n  SET NEW.created_at = NOW();\nEND;" },
+  { "id": "drop-trigger", "category": "DDL", "title": "DROP TRIGGER", "description": "Delete an existing trigger", "difficulty": "Beginner", "syntax": "DROP TRIGGER trg_name;" },
+  { "id": "create-procedure", "category": "DDL", "title": "CREATE PROCEDURE", "description": "Create a stored procedure", "difficulty": "Advanced", "syntax": "CREATE PROCEDURE proc_name()\nBEGIN\n  SELECT * FROM table_name;\nEND;" },
+  { "id": "drop-procedure", "category": "DDL", "title": "DROP PROCEDURE", "description": "Delete an existing stored procedure", "difficulty": "Beginner", "syntax": "DROP PROCEDURE proc_name;" },
+  { "id": "create-function", "category": "DDL", "title": "CREATE FUNCTION", "description": "Create a user-defined function", "difficulty": "Advanced", "syntax": "CREATE FUNCTION fn_name(x INT)\nRETURNS INT\nDETERMINISTIC\nRETURN x * 2;" },
+  { "id": "drop-function", "category": "DDL", "title": "DROP FUNCTION", "description": "Delete a user-defined function", "difficulty": "Beginner", "syntax": "DROP FUNCTION fn_name;" },
+
+  { "id": "grant", "category": "DCL", "title": "GRANT", "description": "Give privileges to a database user", "difficulty": "Intermediate", "syntax": "GRANT SELECT, INSERT ON db_name.* TO 'user'@'localhost';" },
+  { "id": "revoke", "category": "DCL", "title": "REVOKE", "description": "Remove privileges from a database user", "difficulty": "Intermediate", "syntax": "REVOKE INSERT ON db_name.* FROM 'user'@'localhost';" },
+
+  { "id": "start-transaction", "category": "TCL", "title": "START TRANSACTION", "description": "Begin a new transaction block", "difficulty": "Intermediate", "syntax": "START TRANSACTION;" },
+  { "id": "begin", "category": "TCL", "title": "BEGIN", "description": "Begin a transaction (alias of START TRANSACTION)", "difficulty": "Intermediate", "syntax": "BEGIN;" },
+  { "id": "commit", "category": "TCL", "title": "COMMIT", "description": "Save all changes made in the current transaction", "difficulty": "Intermediate", "syntax": "COMMIT;" },
+  { "id": "rollback", "category": "TCL", "title": "ROLLBACK", "description": "Undo changes made in the current transaction", "difficulty": "Intermediate", "syntax": "ROLLBACK;" },
+  { "id": "savepoint", "category": "TCL", "title": "SAVEPOINT", "description": "Set a point within a transaction to roll back to", "difficulty": "Advanced", "syntax": "SAVEPOINT sp1;" },
+  { "id": "release-savepoint", "category": "TCL", "title": "RELEASE SAVEPOINT", "description": "Remove a named savepoint", "difficulty": "Advanced", "syntax": "RELEASE SAVEPOINT sp1;" },
+  { "id": "set-transaction", "category": "TCL", "title": "SET TRANSACTION", "description": "Set the isolation level for a transaction", "difficulty": "Advanced", "syntax": "SET TRANSACTION ISOLATION LEVEL READ COMMITTED;" },
+
+  { "id": "left-join", "category": "Joins", "title": "LEFT JOIN", "description": "Return all rows from left table, matched rows from right", "difficulty": "Intermediate", "syntax": "SELECT a.*, b.*\nFROM table_a a\nLEFT JOIN table_b b ON a.id = b.a_id;" },
+  { "id": "right-join", "category": "Joins", "title": "RIGHT JOIN", "description": "Return all rows from right table, matched rows from left", "difficulty": "Intermediate", "syntax": "SELECT a.*, b.*\nFROM table_a a\nRIGHT JOIN table_b b ON a.id = b.a_id;" },
+  { "id": "full-outer-join", "category": "Joins", "title": "FULL OUTER JOIN", "description": "Return all rows from both tables, matched or not", "difficulty": "Advanced", "syntax": "SELECT a.*, b.*\nFROM table_a a\nLEFT JOIN table_b b ON a.id = b.a_id\nUNION\nSELECT a.*, b.*\nFROM table_a a\nRIGHT JOIN table_b b ON a.id = b.a_id;" },
+  { "id": "cross-join", "category": "Joins", "title": "CROSS JOIN", "description": "Return the Cartesian product of two tables", "difficulty": "Intermediate", "syntax": "SELECT a.*, b.*\nFROM table_a a\nCROSS JOIN table_b b;" },
+  { "id": "self-join", "category": "Joins", "title": "SELF JOIN", "description": "Join a table with itself", "difficulty": "Intermediate", "syntax": "SELECT a.name, b.name AS manager\nFROM employees a\nJOIN employees b ON a.manager_id = b.id;" },
+  { "id": "natural-join", "category": "Joins", "title": "NATURAL JOIN", "description": "Join tables automatically on matching column names", "difficulty": "Intermediate", "syntax": "SELECT * FROM table_a\nNATURAL JOIN table_b;" },
+
+  { "id": "union", "category": "Set Operators", "title": "UNION", "description": "Combine results of two queries, removing duplicates", "difficulty": "Intermediate", "syntax": "SELECT column FROM table_a\nUNION\nSELECT column FROM table_b;" },
+  { "id": "union-all", "category": "Set Operators", "title": "UNION ALL", "description": "Combine results of two queries, keeping duplicates", "difficulty": "Intermediate", "syntax": "SELECT column FROM table_a\nUNION ALL\nSELECT column FROM table_b;" },
+  { "id": "intersect", "category": "Set Operators", "title": "INTERSECT", "description": "Return rows common to both queries", "difficulty": "Advanced", "syntax": "SELECT column FROM table_a\nINTERSECT\nSELECT column FROM table_b;" },
+  { "id": "except", "category": "Set Operators", "title": "EXCEPT", "description": "Return rows in first query not in second", "difficulty": "Advanced", "syntax": "SELECT column FROM table_a\nEXCEPT\nSELECT column FROM table_b;" },
+
+  { "id": "like", "category": "Filtering", "title": "LIKE", "description": "Match a column against a pattern", "difficulty": "Beginner", "syntax": "SELECT * FROM table_name\nWHERE name LIKE 'A%';" },
+  { "id": "not-like", "category": "Filtering", "title": "NOT LIKE", "description": "Exclude rows matching a pattern", "difficulty": "Beginner", "syntax": "SELECT * FROM table_name\nWHERE name NOT LIKE 'A%';" },
+  { "id": "in", "category": "Filtering", "title": "IN", "description": "Match a column against a list of values", "difficulty": "Beginner", "syntax": "SELECT * FROM table_name\nWHERE department IN ('CSE','EEE');" },
+  { "id": "not-in", "category": "Filtering", "title": "NOT IN", "description": "Exclude rows matching a list of values", "difficulty": "Beginner", "syntax": "SELECT * FROM table_name\nWHERE department NOT IN ('CSE','EEE');" },
+  { "id": "between", "category": "Filtering", "title": "BETWEEN", "description": "Match a column within a range", "difficulty": "Beginner", "syntax": "SELECT * FROM table_name\nWHERE age BETWEEN 18 AND 25;" },
+  { "id": "not-between", "category": "Filtering", "title": "NOT BETWEEN", "description": "Exclude rows within a range", "difficulty": "Beginner", "syntax": "SELECT * FROM table_name\nWHERE age NOT BETWEEN 18 AND 25;" },
+  { "id": "is-null", "category": "Filtering", "title": "IS NULL", "description": "Match rows where a column has no value", "difficulty": "Beginner", "syntax": "SELECT * FROM table_name\nWHERE phone IS NULL;" },
+  { "id": "is-not-null", "category": "Filtering", "title": "IS NOT NULL", "description": "Match rows where a column has a value", "difficulty": "Beginner", "syntax": "SELECT * FROM table_name\nWHERE phone IS NOT NULL;" },
+  { "id": "exists", "category": "Filtering", "title": "EXISTS", "description": "Check whether a subquery returns any rows", "difficulty": "Advanced", "syntax": "SELECT * FROM table_a a\nWHERE EXISTS (SELECT 1 FROM table_b b WHERE b.a_id = a.id);" },
+  { "id": "not-exists", "category": "Filtering", "title": "NOT EXISTS", "description": "Check whether a subquery returns no rows", "difficulty": "Advanced", "syntax": "SELECT * FROM table_a a\nWHERE NOT EXISTS (SELECT 1 FROM table_b b WHERE b.a_id = a.id);" },
+  { "id": "any", "category": "Filtering", "title": "ANY", "description": "Compare a value against any result of a subquery", "difficulty": "Advanced", "syntax": "SELECT * FROM table_name\nWHERE salary > ANY (SELECT salary FROM other_table);" },
+  { "id": "all", "category": "Filtering", "title": "ALL", "description": "Compare a value against all results of a subquery", "difficulty": "Advanced", "syntax": "SELECT * FROM table_name\nWHERE salary > ALL (SELECT salary FROM other_table);" },
+
+  { "id": "count", "category": "Aggregate Functions", "title": "COUNT()", "description": "Count the number of rows", "difficulty": "Beginner", "syntax": "SELECT COUNT(*) FROM table_name;" },
+  { "id": "sum", "category": "Aggregate Functions", "title": "SUM()", "description": "Sum numeric values in a column", "difficulty": "Beginner", "syntax": "SELECT SUM(amount) FROM orders;" },
+  { "id": "avg", "category": "Aggregate Functions", "title": "AVG()", "description": "Calculate the average of a column", "difficulty": "Beginner", "syntax": "SELECT AVG(age) FROM students;" },
+  { "id": "min", "category": "Aggregate Functions", "title": "MIN()", "description": "Find the minimum value in a column", "difficulty": "Beginner", "syntax": "SELECT MIN(price) FROM products;" },
+  { "id": "max", "category": "Aggregate Functions", "title": "MAX()", "description": "Find the maximum value in a column", "difficulty": "Beginner", "syntax": "SELECT MAX(price) FROM products;" },
+
+  { "id": "concat", "category": "String Functions", "title": "CONCAT()", "description": "Join two or more strings together", "difficulty": "Beginner", "syntax": "SELECT CONCAT(first_name, ' ', last_name) FROM users;" },
+  { "id": "concat-ws", "category": "String Functions", "title": "CONCAT_WS()", "description": "Join strings with a separator", "difficulty": "Beginner", "syntax": "SELECT CONCAT_WS('-', '2026', '07', '18');" },
+  { "id": "length", "category": "String Functions", "title": "LENGTH()", "description": "Return the byte length of a string", "difficulty": "Beginner", "syntax": "SELECT LENGTH(name) FROM users;" },
+  { "id": "char-length", "category": "String Functions", "title": "CHAR_LENGTH()", "description": "Return the character length of a string", "difficulty": "Beginner", "syntax": "SELECT CHAR_LENGTH(name) FROM users;" },
+  { "id": "lower", "category": "String Functions", "title": "LOWER()", "description": "Convert a string to lowercase", "difficulty": "Beginner", "syntax": "SELECT LOWER(email) FROM users;" },
+  { "id": "upper", "category": "String Functions", "title": "UPPER()", "description": "Convert a string to uppercase", "difficulty": "Beginner", "syntax": "SELECT UPPER(name) FROM users;" },
+  { "id": "trim", "category": "String Functions", "title": "TRIM()", "description": "Remove leading and trailing spaces", "difficulty": "Beginner", "syntax": "SELECT TRIM('  hello  ');" },
+  { "id": "ltrim", "category": "String Functions", "title": "LTRIM()", "description": "Remove leading spaces from a string", "difficulty": "Beginner", "syntax": "SELECT LTRIM('  hello');" },
+  { "id": "rtrim", "category": "String Functions", "title": "RTRIM()", "description": "Remove trailing spaces from a string", "difficulty": "Beginner", "syntax": "SELECT RTRIM('hello  ');" },
+  { "id": "substring", "category": "String Functions", "title": "SUBSTRING()", "description": "Extract a portion of a string", "difficulty": "Beginner", "syntax": "SELECT SUBSTRING(name, 1, 3) FROM users;" },
+  { "id": "left-fn", "category": "String Functions", "title": "LEFT()", "description": "Extract characters from the start of a string", "difficulty": "Beginner", "syntax": "SELECT LEFT(name, 3) FROM users;" },
+  { "id": "right-fn", "category": "String Functions", "title": "RIGHT()", "description": "Extract characters from the end of a string", "difficulty": "Beginner", "syntax": "SELECT RIGHT(name, 3) FROM users;" },
+  { "id": "replace-fn", "category": "String Functions", "title": "REPLACE()", "description": "Replace occurrences of a substring", "difficulty": "Beginner", "syntax": "SELECT REPLACE(email, '@old.com', '@new.com') FROM users;" },
+  { "id": "reverse", "category": "String Functions", "title": "REVERSE()", "description": "Reverse a string", "difficulty": "Beginner", "syntax": "SELECT REVERSE(name) FROM users;" },
+  { "id": "locate", "category": "String Functions", "title": "LOCATE()", "description": "Find the position of a substring", "difficulty": "Intermediate", "syntax": "SELECT LOCATE('@', email) FROM users;" },
+  { "id": "position", "category": "String Functions", "title": "POSITION()", "description": "Find the position of a substring (SQL standard)", "difficulty": "Intermediate", "syntax": "SELECT POSITION('@' IN email) FROM users;" },
+  { "id": "instr", "category": "String Functions", "title": "INSTR()", "description": "Return the position of the first occurrence of a substring", "difficulty": "Intermediate", "syntax": "SELECT INSTR(email, '@') FROM users;" },
+
+  { "id": "abs", "category": "Numeric Functions", "title": "ABS()", "description": "Return the absolute value of a number", "difficulty": "Beginner", "syntax": "SELECT ABS(-15);" },
+  { "id": "round", "category": "Numeric Functions", "title": "ROUND()", "description": "Round a number to a given precision", "difficulty": "Beginner", "syntax": "SELECT ROUND(3.14159, 2);" },
+  { "id": "ceil", "category": "Numeric Functions", "title": "CEIL()", "description": "Round a number up to the nearest integer", "difficulty": "Beginner", "syntax": "SELECT CEIL(4.2);" },
+  { "id": "floor", "category": "Numeric Functions", "title": "FLOOR()", "description": "Round a number down to the nearest integer", "difficulty": "Beginner", "syntax": "SELECT FLOOR(4.8);" },
+  { "id": "mod", "category": "Numeric Functions", "title": "MOD()", "description": "Return the remainder of a division", "difficulty": "Beginner", "syntax": "SELECT MOD(10, 3);" },
+  { "id": "power", "category": "Numeric Functions", "title": "POWER()", "description": "Raise a number to a given power", "difficulty": "Beginner", "syntax": "SELECT POWER(2, 5);" },
+  { "id": "sqrt", "category": "Numeric Functions", "title": "SQRT()", "description": "Return the square root of a number", "difficulty": "Beginner", "syntax": "SELECT SQRT(49);" },
+  { "id": "rand", "category": "Numeric Functions", "title": "RAND()", "description": "Return a random floating-point number", "difficulty": "Beginner", "syntax": "SELECT RAND();" },
+  { "id": "sign", "category": "Numeric Functions", "title": "SIGN()", "description": "Return the sign of a number (-1, 0, or 1)", "difficulty": "Beginner", "syntax": "SELECT SIGN(-8);" },
+
+  { "id": "now", "category": "Date & Time Functions", "title": "NOW()", "description": "Return the current date and time", "difficulty": "Beginner", "syntax": "SELECT NOW();" },
+  { "id": "current-date", "category": "Date & Time Functions", "title": "CURRENT_DATE()", "description": "Return the current date", "difficulty": "Beginner", "syntax": "SELECT CURRENT_DATE();" },
+  { "id": "current-time", "category": "Date & Time Functions", "title": "CURRENT_TIME()", "description": "Return the current time", "difficulty": "Beginner", "syntax": "SELECT CURRENT_TIME();" },
+  { "id": "current-timestamp", "category": "Date & Time Functions", "title": "CURRENT_TIMESTAMP()", "description": "Return the current date and time", "difficulty": "Beginner", "syntax": "SELECT CURRENT_TIMESTAMP();" },
+  { "id": "date-fn", "category": "Date & Time Functions", "title": "DATE()", "description": "Extract the date part from a datetime", "difficulty": "Beginner", "syntax": "SELECT DATE(created_at) FROM orders;" },
+  { "id": "time-fn", "category": "Date & Time Functions", "title": "TIME()", "description": "Extract the time part from a datetime", "difficulty": "Beginner", "syntax": "SELECT TIME(created_at) FROM orders;" },
+  { "id": "year", "category": "Date & Time Functions", "title": "YEAR()", "description": "Extract the year from a date", "difficulty": "Beginner", "syntax": "SELECT YEAR(created_at) FROM orders;" },
+  { "id": "month", "category": "Date & Time Functions", "title": "MONTH()", "description": "Extract the month from a date", "difficulty": "Beginner", "syntax": "SELECT MONTH(created_at) FROM orders;" },
+  { "id": "day", "category": "Date & Time Functions", "title": "DAY()", "description": "Extract the day from a date", "difficulty": "Beginner", "syntax": "SELECT DAY(created_at) FROM orders;" },
+  { "id": "hour", "category": "Date & Time Functions", "title": "HOUR()", "description": "Extract the hour from a time", "difficulty": "Beginner", "syntax": "SELECT HOUR(created_at) FROM orders;" },
+  { "id": "minute", "category": "Date & Time Functions", "title": "MINUTE()", "description": "Extract the minute from a time", "difficulty": "Beginner", "syntax": "SELECT MINUTE(created_at) FROM orders;" },
+  { "id": "second", "category": "Date & Time Functions", "title": "SECOND()", "description": "Extract the second from a time", "difficulty": "Beginner", "syntax": "SELECT SECOND(created_at) FROM orders;" },
+  { "id": "datediff", "category": "Date & Time Functions", "title": "DATEDIFF()", "description": "Return the number of days between two dates", "difficulty": "Intermediate", "syntax": "SELECT DATEDIFF('2026-12-31', '2026-01-01');" },
+  { "id": "date-add", "category": "Date & Time Functions", "title": "DATE_ADD()", "description": "Add a time interval to a date", "difficulty": "Intermediate", "syntax": "SELECT DATE_ADD(NOW(), INTERVAL 7 DAY);" },
+  { "id": "date-sub", "category": "Date & Time Functions", "title": "DATE_SUB()", "description": "Subtract a time interval from a date", "difficulty": "Intermediate", "syntax": "SELECT DATE_SUB(NOW(), INTERVAL 7 DAY);" },
+
+  { "id": "row-number", "category": "Window Functions", "title": "ROW_NUMBER()", "description": "Assign a unique sequential number to each row", "difficulty": "Advanced", "syntax": "SELECT name, ROW_NUMBER() OVER (ORDER BY age) AS rn\nFROM students;" },
+  { "id": "rank", "category": "Window Functions", "title": "RANK()", "description": "Assign a rank with gaps for ties", "difficulty": "Advanced", "syntax": "SELECT name, RANK() OVER (ORDER BY score DESC) AS rnk\nFROM students;" },
+  { "id": "dense-rank", "category": "Window Functions", "title": "DENSE_RANK()", "description": "Assign a rank without gaps for ties", "difficulty": "Advanced", "syntax": "SELECT name, DENSE_RANK() OVER (ORDER BY score DESC) AS rnk\nFROM students;" },
+  { "id": "ntile", "category": "Window Functions", "title": "NTILE()", "description": "Divide rows into a given number of buckets", "difficulty": "Advanced", "syntax": "SELECT name, NTILE(4) OVER (ORDER BY score) AS bucket\nFROM students;" },
+  { "id": "lag", "category": "Window Functions", "title": "LAG()", "description": "Access a value from the previous row", "difficulty": "Advanced", "syntax": "SELECT name, LAG(score) OVER (ORDER BY id) AS prev_score\nFROM students;" },
+  { "id": "lead", "category": "Window Functions", "title": "LEAD()", "description": "Access a value from the next row", "difficulty": "Advanced", "syntax": "SELECT name, LEAD(score) OVER (ORDER BY id) AS next_score\nFROM students;" },
+  { "id": "first-value", "category": "Window Functions", "title": "FIRST_VALUE()", "description": "Return the first value in a window frame", "difficulty": "Advanced", "syntax": "SELECT name, FIRST_VALUE(score) OVER (ORDER BY score DESC) AS top_score\nFROM students;" },
+  { "id": "last-value", "category": "Window Functions", "title": "LAST_VALUE()", "description": "Return the last value in a window frame", "difficulty": "Advanced", "syntax": "SELECT name, LAST_VALUE(score) OVER (ORDER BY score DESC\nROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) AS last_score\nFROM students;" },
+  { "id": "nth-value", "category": "Window Functions", "title": "NTH_VALUE()", "description": "Return the nth value in a window frame", "difficulty": "Advanced", "syntax": "SELECT name, NTH_VALUE(score, 2) OVER (ORDER BY score DESC) AS second_score\nFROM students;" },
+
+  { "id": "scalar-subquery", "category": "Subqueries", "title": "Scalar Subquery", "description": "A subquery that returns a single value", "difficulty": "Intermediate", "syntax": "SELECT name, (SELECT AVG(age) FROM students) AS avg_age\nFROM students;" },
+  { "id": "multiple-row-subquery", "category": "Subqueries", "title": "Multiple Row Subquery", "description": "A subquery that returns multiple rows", "difficulty": "Intermediate", "syntax": "SELECT * FROM students\nWHERE department IN (SELECT department FROM courses WHERE credits > 3);" },
+  { "id": "multiple-column-subquery", "category": "Subqueries", "title": "Multiple Column Subquery", "description": "A subquery that returns multiple columns", "difficulty": "Advanced", "syntax": "SELECT * FROM students\nWHERE (department, age) IN (SELECT department, MAX(age) FROM students GROUP BY department);" },
+  { "id": "correlated-subquery", "category": "Subqueries", "title": "Correlated Subquery", "description": "A subquery that references the outer query", "difficulty": "Advanced", "syntax": "SELECT name FROM students s\nWHERE age > (SELECT AVG(age) FROM students WHERE department = s.department);" },
+  { "id": "nested-subquery", "category": "Subqueries", "title": "Nested Subquery", "description": "A subquery inside another subquery", "difficulty": "Advanced", "syntax": "SELECT * FROM students\nWHERE department IN (\n  SELECT department FROM courses\n  WHERE id IN (SELECT course_id FROM enrollments)\n);" },
+
+  { "id": "foreign-key", "category": "Constraints", "title": "FOREIGN KEY", "description": "Link a column to a primary key in another table", "difficulty": "Intermediate", "syntax": "CREATE TABLE orders (\n  id INT PRIMARY KEY,\n  student_id INT,\n  FOREIGN KEY (student_id) REFERENCES students(id)\n);" },
+  { "id": "unique", "category": "Constraints", "title": "UNIQUE", "description": "Ensure all values in a column are distinct", "difficulty": "Beginner", "syntax": "CREATE TABLE users (\n  email VARCHAR(100) UNIQUE\n);" },
+  { "id": "not-null", "category": "Constraints", "title": "NOT NULL", "description": "Require a column to always have a value", "difficulty": "Beginner", "syntax": "CREATE TABLE users (\n  name VARCHAR(50) NOT NULL\n);" },
+  { "id": "default", "category": "Constraints", "title": "DEFAULT", "description": "Set a default value for a column", "difficulty": "Beginner", "syntax": "CREATE TABLE orders (\n  status VARCHAR(20) DEFAULT 'pending'\n);" },
+  { "id": "check", "category": "Constraints", "title": "CHECK", "description": "Restrict values allowed in a column", "difficulty": "Intermediate", "syntax": "CREATE TABLE students (\n  age INT CHECK (age >= 0)\n);" },
+
+  { "id": "show-databases", "category": "Database Administration", "title": "SHOW DATABASES", "description": "List all databases on the server", "difficulty": "Beginner", "syntax": "SHOW DATABASES;" },
+  { "id": "describe", "category": "Database Administration", "title": "DESCRIBE", "description": "Show the structure of a table", "difficulty": "Beginner", "syntax": "DESCRIBE table_name;" },
+  { "id": "explain", "category": "Database Administration", "title": "EXPLAIN", "description": "Show the execution plan of a query", "difficulty": "Intermediate", "syntax": "EXPLAIN SELECT * FROM table_name WHERE id = 1;" },
+  { "id": "use-database", "category": "Database Administration", "title": "USE DATABASE", "description": "Select a database to work with", "difficulty": "Beginner", "syntax": "USE db_name;" },
+
+  { "id": "import", "category": "Import / Export", "title": "IMPORT", "description": "Load data from a file into a table", "difficulty": "Intermediate", "syntax": "LOAD DATA INFILE 'data.csv'\nINTO TABLE table_name\nFIELDS TERMINATED BY ',';" },
+  { "id": "export", "category": "Import / Export", "title": "EXPORT", "description": "Export table data to a file", "difficulty": "Intermediate", "syntax": "SELECT * FROM table_name\nINTO OUTFILE '/tmp/data.csv'\nFIELDS TERMINATED BY ',';" },
+  { "id": "backup", "category": "Import / Export", "title": "BACKUP", "description": "Create a backup of a database", "difficulty": "Intermediate", "syntax": "mysqldump -u root -p db_name > backup.sql" },
+  { "id": "restore", "category": "Import / Export", "title": "RESTORE", "description": "Restore a database from a backup file", "difficulty": "Intermediate", "syntax": "mysql -u root -p db_name < backup.sql" },
+
+  { "id": "case", "category": "Advanced SQL", "title": "CASE", "description": "Add conditional logic to a query", "difficulty": "Intermediate", "syntax": "SELECT name,\n  CASE\n    WHEN age < 18 THEN 'Minor'\n    ELSE 'Adult'\n  END AS category\nFROM students;" },
+  { "id": "with-cte", "category": "Advanced SQL", "title": "WITH (CTE)", "description": "Define a named temporary result set", "difficulty": "Advanced", "syntax": "WITH dept_avg AS (\n  SELECT department, AVG(age) AS avg_age\n  FROM students GROUP BY department\n)\nSELECT * FROM dept_avg;" },
+  { "id": "recursive-cte", "category": "Advanced SQL", "title": "Recursive CTE", "description": "A CTE that references itself to traverse hierarchies", "difficulty": "Advanced", "syntax": "WITH RECURSIVE nums AS (\n  SELECT 1 AS n\n  UNION ALL\n  SELECT n + 1 FROM nums WHERE n < 5\n)\nSELECT * FROM nums;" },
+  { "id": "pivot", "category": "Advanced SQL", "title": "PIVOT", "description": "Turn rows into columns using conditional aggregation", "difficulty": "Advanced", "syntax": "SELECT\n  SUM(CASE WHEN department='CSE' THEN 1 ELSE 0 END) AS CSE,\n  SUM(CASE WHEN department='EEE' THEN 1 ELSE 0 END) AS EEE\nFROM students;" },
+  { "id": "unpivot", "category": "Advanced SQL", "title": "UNPIVOT", "description": "Turn columns into rows", "difficulty": "Advanced", "syntax": "SELECT department, 'count' AS metric, COUNT(*) AS value\nFROM students GROUP BY department;" },
+  { "id": "json-functions", "category": "Advanced SQL", "title": "JSON Functions", "description": "Query and manipulate JSON data in MySQL", "difficulty": "Advanced", "syntax": "SELECT JSON_EXTRACT(data, '$.name') FROM profiles;" },
+  { "id": "recursive-query", "category": "Advanced SQL", "title": "Recursive Query", "description": "A query that repeatedly references its own result set", "difficulty": "Advanced", "syntax": "WITH RECURSIVE tree AS (\n  SELECT id, parent_id FROM categories WHERE parent_id IS NULL\n  UNION ALL\n  SELECT c.id, c.parent_id FROM categories c\n  JOIN tree t ON c.parent_id = t.id\n)\nSELECT * FROM tree;" },
+
+  { "id": "explain-analyze", "category": "Performance & Optimization", "title": "EXPLAIN ANALYZE", "description": "Show query plan with actual execution statistics", "difficulty": "Advanced", "syntax": "EXPLAIN ANALYZE SELECT * FROM table_name WHERE id = 1;" },
+  { "id": "indexing", "category": "Performance & Optimization", "title": "INDEXING", "description": "Speed up lookups using indexes", "difficulty": "Intermediate", "syntax": "CREATE INDEX idx_name ON table_name (column);" },
+  { "id": "query-optimization", "category": "Performance & Optimization", "title": "QUERY OPTIMIZATION", "description": "Techniques to make queries run faster", "difficulty": "Advanced", "syntax": "-- Avoid SELECT *, use indexes, and filter early with WHERE" },
+  { "id": "partitioning", "category": "Performance & Optimization", "title": "PARTITIONING", "description": "Split a large table into smaller manageable pieces", "difficulty": "Advanced", "syntax": "CREATE TABLE orders (\n  id INT, created_at DATE\n) PARTITION BY RANGE (YEAR(created_at)) (\n  PARTITION p2025 VALUES LESS THAN (2026),\n  PARTITION p2026 VALUES LESS THAN (2027)\n);" },
+
+  { "id": "create-user", "category": "Security & User Management", "title": "CREATE USER", "description": "Create a new database user", "difficulty": "Intermediate", "syntax": "CREATE USER 'newuser'@'localhost' IDENTIFIED BY 'password';" },
+  { "id": "alter-user", "category": "Security & User Management", "title": "ALTER USER", "description": "Modify an existing database user", "difficulty": "Intermediate", "syntax": "ALTER USER 'newuser'@'localhost' IDENTIFIED BY 'newpassword';" },
+  { "id": "drop-user", "category": "Security & User Management", "title": "DROP USER", "description": "Delete a database user", "difficulty": "Beginner", "syntax": "DROP USER 'newuser'@'localhost';" },
+  { "id": "roles", "category": "Security & User Management", "title": "ROLES", "description": "Group privileges together and assign to users", "difficulty": "Advanced", "syntax": "CREATE ROLE 'app_read';\nGRANT SELECT ON db_name.* TO 'app_read';\nGRANT 'app_read' TO 'newuser'@'localhost';" }
+]

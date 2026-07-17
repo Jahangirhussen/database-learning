@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>About MySQL - DBLearn</title>
+<link rel="stylesheet" href="../shared/css/style.css">
+<link rel="stylesheet" href="../shared/css/header.css">
+<link rel="stylesheet" href="../shared/css/footer.css">
+<link rel="stylesheet" href="../shared/css/db-header.css">
+<link rel="stylesheet" href="../shared/css/about.css">
+<link rel="stylesheet" href="css/mysql-about.css">
+</head>
+<body data-depth="1" class="theme-mysql">
+<div id="header"></div>
+<header class="db-header theme-mysql">
+  <div class="db-header-inner">
+    <div class="db-header-title"><span class="db-header-icon">🐬</span> MySQL</div>
+    <nav class="db-nav">
+      <a href="mysql-home.html">MySQL Home</a>
+      <a href="mysql-learn.html">Learn MySQL</a>
+      <a href="mysql-about.html">About MySQL</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container about-page">
+  <section class="about-hero">
+    <div class="hero-badge">🐬 About MySQL</div>
+    <h1>About MySQL</h1>
+    <p>An open-source relational database management system used by millions of applications worldwide.</p>
+  </section>
+
+  <section class="about-block">
+    <h2>What is MySQL</h2>
+    <p>MySQL is an open-source relational database management system (RDBMS) that uses SQL to manage and query data. It's known for reliability, speed, and ease of use, powering everything from small websites to large-scale web applications.</p>
+  </section>
+
+  <section class="about-block">
+    <h2>History of MySQL</h2>
+    <div class="timeline">
+      <div class="timeline-item"><span class="timeline-year">1995</span><p>First released by MySQL AB, founded by David Axmark, Allan Larsson, and Michael "Monty" Widenius.</p></div>
+      <div class="timeline-item"><span class="timeline-year">2008</span><p>Sun Microsystems acquires MySQL AB.</p></div>
+      <div class="timeline-item"><span class="timeline-year">2010</span><p>Oracle Corporation acquires Sun, MySQL becomes an Oracle product while staying open-source.</p></div>
+    </div>
+  </section>
+
+  <section class="about-block">
+    <h2>Features</h2>
+    <div class="mini-grid">
+      <div class="mini-card"><span class="mini-icon">🔒</span><h4>ACID Transactions</h4><p>Reliable transactions with InnoDB engine.</p></div>
+      <div class="mini-card"><span class="mini-icon">🔁</span><h4>Replication</h4><p>Master-slave and multi-source replication support.</p></div>
+      <div class="mini-card"><span class="mini-icon">⚡</span><h4>Strong Indexing</h4><p>B-tree, full-text, and spatial indexes.</p></div>
+      <div class="mini-card"><span class="mini-icon">🧱</span><h4>Storage Engines</h4><p>InnoDB, MyISAM, and more, chosen per use case.</p></div>
+      <div class="mini-card"><span class="mini-icon">🌍</span><h4>Cross-Platform</h4><p>Runs on Linux, Windows, macOS.</p></div>
+      <div class="mini-card"><span class="mini-icon">🧩</span><h4>Framework Support</h4><p>Native integration with Laravel, Django, Node.js.</p></div>
+    </div>
+  </section>
+
+  <section class="about-block">
+    <h2>Why Learn MySQL</h2>
+    <p>MySQL is one of the most widely used databases in the industry, especially in web development (LAMP/MERN stacks). It's beginner-friendly, has strong community support, and is a common requirement in backend developer job listings.</p>
+  </section>
+
+  <section class="about-block">
+    <h2>MySQL Architecture</h2>
+    <div class="arch-flow">
+      <div class="arch-step">Client</div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-step">SQL Parser &amp; Optimizer</div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-step">Storage Engine (InnoDB / MyISAM)</div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-step">Disk Storage</div>
+    </div>
+  </section>
+
+  <section class="about-block">
+    <h2>MySQL vs SQL</h2>
+    <p>SQL is the query language standard used to interact with relational databases. MySQL is a specific database system that implements SQL, along with its own extensions and optimizations — similar to how PostgreSQL and Oracle also implement SQL differently.</p>
+  </section>
+
+  <section class="about-block">
+    <h2>MySQL vs PostgreSQL</h2>
+    <table class="compare-table">
+      <tr><th></th><th>MySQL</th><th>PostgreSQL</th></tr>
+      <tr><td>Read performance</td><td>Faster for simple reads</td><td>Optimized for complex queries</td></tr>
+      <tr><td>Setup</td><td>Simple, lightweight</td><td>More configuration options</td></tr>
+      <tr><td>JSON support</td><td>Basic JSON type</td><td>Advanced JSONB with indexing</td></tr>
+      <tr><td>ACID compliance</td><td>Full with InnoDB</td><td>Full by default</td></tr>
+    </table>
+  </section>
+
+  <section class="about-block">
+    <h2>Career Uses</h2>
+    <p>MySQL skills are required for backend developer, database administrator, and full-stack developer roles. It's used by companies like Facebook, YouTube, Twitter, and Airbnb for parts of their infrastructure.</p>
+  </section>
+
+  <section class="roadmap">
+    <h2>Learning Roadmap</h2>
+    <div class="roadmap-steps">
+      <div class="roadmap-step"><span class="step-num">1</span><h4>Beginner</h4><p>SELECT, INSERT, UPDATE, DELETE, basic WHERE filtering.</p></div>
+      <div class="roadmap-step"><span class="step-num">2</span><h4>Intermediate</h4><p>JOINs, GROUP BY, constraints, subqueries.</p></div>
+      <div class="roadmap-step"><span class="step-num">3</span><h4>Advanced</h4><p>Transactions, indexes, stored procedures, performance tuning.</p></div>
+    </div>
+  </section>
+</main>
+
+<div id="footer"></div>
+
+<script src="../shared/js/theme.js"></script>
+<script src="../shared/js/nav.js"></script>
+<script src="../shared/js/loader.js"></script>
+</body>
+</html>

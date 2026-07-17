@@ -1,0 +1,68 @@
+.topic-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.topic-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.topic-card:hover {
+  border-color: var(--accent);
+}
+
+.topic-card.open {
+  border-color: var(--accent);
+  background: rgba(79,140,255,0.1);
+}
+
+.topic-card h3 {
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+.topic-card p {
+  color: var(--muted);
+  font-size: 0.78rem;
+  margin-top: 4px;
+}
+
+.topic-card .card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+
+.difficulty-badge {
+  font-size: 0.7rem;
+  padding: 2px 8px;
+  border-radius: 20px;
+  background: rgba(79,140,255,0.15);
+  color: var(--accent);
+}
+
+.card-arrow {
+  transition: transform 0.2s ease;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.topic-card.open .card-arrow {
+  transform: rotate(180deg);
+}
+
+.topic-card.hidden {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .topic-card { padding: 14px; min-height: 44px; }
+}

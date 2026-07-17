@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>About MongoDB - DBLearn</title>
+<link rel="stylesheet" href="../shared/css/style.css">
+<link rel="stylesheet" href="../shared/css/header.css">
+<link rel="stylesheet" href="../shared/css/footer.css">
+<link rel="stylesheet" href="../shared/css/db-header.css">
+<link rel="stylesheet" href="../shared/css/about.css">
+<link rel="stylesheet" href="css/db-about.css">
+</head>
+<body data-depth="1" class="theme-mongodb">
+<div id="header"></div>
+<header class="db-header theme-mongodb">
+  <div class="db-header-inner">
+    <div class="db-header-title"><span class="db-header-icon">🍃</span> MongoDB</div>
+    <nav class="db-nav">
+      <a href="mongodb-home.html">MongoDB Home</a>
+      <a href="mongodb-learn.html">Learn MongoDB</a>
+      <a href="mongodb-about.html">About MongoDB</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container about-page">
+  <section class="about-hero">
+    <div class="hero-badge">🍃 About MongoDB</div>
+    <h1>About MongoDB</h1>
+    <p>A document-oriented NoSQL database designed for flexibility and horizontal scale.</p>
+  </section>
+
+  <section class="about-block">
+    <h2>What is MongoDB</h2>
+    <p>MongoDB is a NoSQL database that stores data as flexible, JSON-like documents instead of rows and tables. It's schema-less by design, making it well suited for rapidly evolving applications.</p>
+  </section>
+
+  <section class="about-block">
+    <h2>History of MongoDB</h2>
+    <div class="timeline">
+      <div class="timeline-item"><span class="timeline-year">2007</span><p>Development started at 10gen (later renamed MongoDB Inc.).</p></div>
+      <div class="timeline-item"><span class="timeline-year">2009</span><p>MongoDB released as an open-source project.</p></div>
+      <div class="timeline-item"><span class="timeline-year">Present</span><p>Widely adopted for modern web apps, especially with Node.js (MERN stack).</p></div>
+    </div>
+  </section>
+
+  <section class="about-block">
+    <h2>Features</h2>
+    <div class="mini-grid">
+      <div class="mini-card"><span class="mini-icon">📄</span><h4>Document Model</h4><p>Store data as flexible BSON documents.</p></div>
+      <div class="mini-card"><span class="mini-icon">📈</span><h4>Horizontal Scaling</h4><p>Built-in sharding for large datasets.</p></div>
+      <div class="mini-card"><span class="mini-icon">🔗</span><h4>Aggregation Pipeline</h4><p>Powerful multi-stage data processing.</p></div>
+      <div class="mini-card"><span class="mini-icon">🧬</span><h4>Schema-less</h4><p>No rigid table structure required.</p></div>
+      <div class="mini-card"><span class="mini-icon">🔒</span><h4>Multi-Document Transactions</h4><p>ACID transactions since v4.0.</p></div>
+      <div class="mini-card"><span class="mini-icon">🌍</span><h4>Cross-Platform</h4><p>Runs on Linux, Windows, macOS, and Atlas cloud.</p></div>
+    </div>
+  </section>
+
+  <section class="about-block">
+    <h2>Why Learn MongoDB</h2>
+    <p>MongoDB is the most popular NoSQL database, widely used in modern JavaScript stacks. It's ideal for applications with evolving schemas, large-scale content, and real-time analytics.</p>
+  </section>
+
+  <section class="about-block">
+    <h2>MongoDB Architecture</h2>
+    <div class="arch-flow">
+      <div class="arch-step">Client</div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-step">Query Router (mongos)</div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-step">Shard / Replica Set</div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-step">Document Storage</div>
+    </div>
+  </section>
+
+  <section class="about-block">
+    <h2>MongoDB vs SQL</h2>
+    <p>SQL databases use structured tables with fixed schemas and relations. MongoDB uses flexible, self-contained documents — trading strict relational structure for schema flexibility and horizontal scalability.</p>
+  </section>
+
+  <section class="about-block">
+    <h2>MongoDB vs MySQL</h2>
+    <table class="compare-table">
+      <tr><th></th><th>MongoDB</th><th>MySQL</th></tr>
+      <tr><td>Data model</td><td>Documents (JSON-like)</td><td>Rows and tables</td></tr>
+      <tr><td>Schema</td><td>Flexible / schema-less</td><td>Fixed schema</td></tr>
+      <tr><td>Scaling</td><td>Horizontal (sharding)</td><td>Primarily vertical</td></tr>
+      <tr><td>Joins</td><td>$lookup (limited)</td><td>Native, optimized</td></tr>
+    </table>
+  </section>
+
+  <section class="about-block">
+    <h2>Career Uses</h2>
+    <p>MongoDB skills are valuable for full-stack (MERN) developers, backend engineers, and data engineers. Used by companies like eBay, Adobe, and Forbes for content and catalog systems.</p>
+  </section>
+
+  <section class="roadmap">
+    <h2>Learning Roadmap</h2>
+    <div class="roadmap-steps">
+      <div class="roadmap-step"><span class="step-num">1</span><h4>Beginner</h4><p>find, insertOne, updateOne, deleteOne.</p></div>
+      <div class="roadmap-step"><span class="step-num">2</span><h4>Intermediate</h4><p>Query operators, indexing, schema design.</p></div>
+      <div class="roadmap-step"><span class="step-num">3</span><h4>Advanced</h4><p>Aggregation pipelines, transactions, sharding.</p></div>
+    </div>
+  </section>
+</main>
+
+<div id="footer"></div>
+
+<script src="../shared/js/theme.js"></script>
+<script src="../shared/js/nav.js"></script>
+<script src="../shared/js/loader.js"></script>
+</body>
+</html>

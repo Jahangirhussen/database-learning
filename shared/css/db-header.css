@@ -1,0 +1,58 @@
+.db-header {
+  position: fixed;
+  top: 65px;
+  left: 0;
+  right: 0;
+  z-index: 90;
+  border-bottom: 1px solid var(--border);
+}
+
+body { padding-top: 113px; }
+
+.db-header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.db-header-inner .db-header-icon { font-size: 1.2rem; }
+
+.db-nav {
+  grid-column: 2;
+  justify-self: center;
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.db-nav a {
+  color: rgba(255,255,255,0.85);
+  font-weight: 500;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.db-nav a:hover { color: #fff; }
+
+@media (max-width: 767px) {
+  .db-header-inner {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 6px;
+    padding: 10px 14px;
+  }
+  .db-nav { grid-column: 1; gap: 12px; }
+  .db-nav a { font-size: 0.82rem; }
+}
+
+.theme-mysql.db-header,
+.theme-postgresql.db-header,
+.theme-mongodb.db-header,
+.theme-oracle.db-header { background: #336791; }
